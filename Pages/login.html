@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>تسجيل الدخول | الراعي الكشفي</title>
+    <link rel="icon" href="../assets/logo.ico" type="image/x-icon">
 
     <!-- Google Font -->
     <link
@@ -27,70 +28,93 @@
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     >
 
-    <!-- Login CSS -->
-    <link rel="stylesheet" href="../CSS/login.css">
-
+   
 </head>
 
 <body dir="rtl">
 
-    <main class="login-page min-vh-100 d-flex align-items-center justify-content-center">
+   
+```html
+<main class="min-vh-100 d-flex align-items-center justify-content-center bg-light py-5">
 
-        <div class="container">
+    <div class="container">
 
-            <div class="row justify-content-center">
+        <div class="row justify-content-center">
 
-                <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+            <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
 
-                    <div class="login-card bg-white shadow p-4 p-md-5">
+                <div class="card border-0 shadow-lg rounded-4">
 
-                        <div class="text-center mb-4">
+                    <div class="card-body p-4 p-md-5">
 
-                            <div class="login-icon mx-auto mb-3">
-                                <i class="fa-solid fa-user"></i>
+                        <!-- Header -->
+                        <div class="text-center mb-5">
+
+                            <div class="bg-primary bg-opacity-10 text-primary rounded-circle
+                                        d-inline-flex align-items-center justify-content-center
+                                        mb-4"
+                                 style="width: 80px; height: 80px;">
+
+                                <i class="fa-solid fa-user-shield fa-2x"></i>
+
                             </div>
 
-                            <h2 class="fw-bold mb-2">
+                            <h2 class="fw-bold text-dark mb-2">
                                 تسجيل الدخول
                             </h2>
 
-                            <p class="text-muted mb-0">
-                                مرحبًا بك في نظام الحضور
+                            <p class="text-secondary mb-0">
+                                مرحبًا بك في نظام إدارة الحضور
                             </p>
 
                         </div>
 
 
+                        <!-- Login Form -->
                         <form id="loginForm">
 
-                            <div class="mb-3">
+                            <!-- Email -->
+                            <div class="mb-4">
 
                                 <label for="email" class="form-label fw-semibold">
                                     البريد الإلكتروني
                                 </label>
 
-                                <input
-                                    type="email"
-                                    class="form-control form-control-lg"
-                                    id="email"
-                                    placeholder="أدخل البريد الإلكتروني"
-                                    required
-                                >
+                                <div class="input-group input-group-lg">
+
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="fa-solid fa-envelope text-secondary"></i>
+                                    </span>
+
+                                    <input
+                                        type="email"
+                                        class="form-control bg-light border-start-0"
+                                        id="email"
+                                        placeholder="example@email.com"
+                                        required
+                                    >
+
+                                </div>
 
                             </div>
 
 
+                            <!-- Password -->
                             <div class="mb-4">
 
                                 <label for="password" class="form-label fw-semibold">
                                     كلمة المرور
                                 </label>
 
-                                <div class="input-group">
+                                <div class="input-group input-group-lg">
+
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="fa-solid fa-lock text-secondary"></i>
+                                    </span>
 
                                     <input
                                         type="password"
-                                        class="form-control form-control-lg"
+                                        class="form-control bg-light border-start-0 border-end-0"
                                         id="password"
                                         placeholder="أدخل كلمة المرور"
                                         required
@@ -98,10 +122,10 @@
 
                                     <button
                                         type="button"
-                                        class="btn btn-outline-secondary"
+                                        class="btn btn-light border border-start-0"
                                         id="togglePassword"
                                     >
-                                        <i class="fa-solid fa-eye"></i>
+                                        <i class="fa-solid fa-eye text-secondary"></i>
                                     </button>
 
                                 </div>
@@ -109,14 +133,28 @@
                             </div>
 
 
+                            <!-- Submit -->
                             <button
                                 type="submit"
-                                class="btn btn-main btn-lg w-100"
+                                class="btn btn-primary btn-lg w-100 rounded-3 fw-semibold py-3 shadow-sm"
                             >
+
+                                <i class="fa-solid fa-right-to-bracket me-2"></i>
                                 تسجيل الدخول
+
                             </button>
 
                         </form>
+
+
+                        <!-- Footer -->
+                        <div class="text-center mt-4">
+
+                            <small class="text-secondary">
+                                نظام إدارة الحضور والانصراف
+                            </small>
+
+                        </div>
 
                     </div>
 
@@ -126,7 +164,11 @@
 
         </div>
 
-    </main>
+    </div>
+
+</main>
+```
+
 
 
     <!-- Bootstrap JS -->

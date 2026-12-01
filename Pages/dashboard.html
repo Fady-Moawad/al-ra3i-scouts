@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>لوحة التحكم - كشافة الراعي</title>
+    <link rel="icon" href="../assets/logo.ico" type="image/x-icon">
 
 
     <!-- Google Font -->
@@ -130,7 +131,7 @@
             </div>
 
 
-            <!-- Total Team -->
+            <!-- Jwala Team -->
             <div class="col-12 col-sm-6 col-xl">
 
                 <div class="card border-0 shadow-sm rounded-4 h-100">
@@ -142,10 +143,10 @@
                             <div>
 
                                 <p class="text-secondary mb-2">
-                                    إجمالي عدد الفريق
+                                    فريق جوالة
                                 </p>
 
-                                <h2 id="totalTeam" class="fw-bold mb-0">
+                                <h2 id="jawala" class="fw-bold mb-0">
                                     0
                                 </h2>
 
@@ -160,28 +161,6 @@
                         </div>
 
 
-                        <!-- Team Select -->
-
-                        <select id="teamSelect" class="form-select form-select-sm">
-
-                            <option value="all">
-                                كل الفرق
-                            </option>
-
-                            <option value="team1">
-                                الفريق الأول
-                            </option>
-
-                            <option value="team2">
-                                الفريق الثاني
-                            </option>
-
-                            <option value="team3">
-                                الفريق الثالث
-                            </option>
-
-                        </select>
-
                     </div>
 
                 </div>
@@ -189,7 +168,7 @@
             </div>
 
 
-            <!-- Today Attendance -->
+            <!-- Motakadem Team -->
             <div class="col-12 col-sm-6 col-xl">
 
                 <div class="card border-0 shadow-sm rounded-4 h-100">
@@ -201,10 +180,10 @@
                             <div>
 
                                 <p class="text-secondary mb-2">
-                                    حضور اليوم
+                                    فريق متقدم ورائدات
                                 </p>
 
-                                <h2 id="todayAttendance" class="fw-bold mb-0">
+                                <h2 id="motakadem" class="fw-bold mb-0">
                                     0
                                 </h2>
 
@@ -225,7 +204,7 @@
             </div>
 
 
-            <!-- Absent -->
+            <!-- Mobtade2 Team -->
             <div class="col-12 col-sm-6 col-xl">
 
                 <div class="card border-0 shadow-sm rounded-4 h-100">
@@ -237,10 +216,10 @@
                             <div>
 
                                 <p class="text-secondary mb-2">
-                                    غياب اليوم
+                                    فريق مبتدئ ومرشدات
                                 </p>
 
-                                <h2 id="todayAbsent" class="fw-bold mb-0">
+                                <h2 id="mobtade2" class="fw-bold mb-0">
                                     0
                                 </h2>
 
@@ -261,7 +240,7 @@
             </div>
 
 
-            <!-- Attendance Percentage -->
+            <!-- Ashbal Team -->
             <div class="col-12 col-sm-6 col-xl">
 
                 <div class="card border-0 shadow-sm rounded-4 h-100">
@@ -273,11 +252,11 @@
                             <div>
 
                                 <p class="text-secondary mb-2">
-                                    نسبة الحضور
+                                    فريق أشبال وزهرات
                                 </p>
 
-                                <h2 id="attendancePercentage" class="fw-bold mb-0">
-                                    0%
+                                <h2 id="ashbal" class="fw-bold mb-0">
+                                    0
                                 </h2>
 
                             </div>
@@ -313,13 +292,13 @@
 
                     <h4 class="fw-bold mb-2">
 
-                        الحضور اليوم
+                        توزيع الأفراد حسب الفرق
 
                     </h4>
 
                     <p class="text-secondary mb-0">
 
-                        إحصائية بسيطة لمتابعة الحضور
+                        أعداد الأفراد في كل فريق
 
                     </p>
 
@@ -328,7 +307,7 @@
 
                 <div style="height: 350px;">
 
-                    <canvas id="attendanceChart"></canvas>
+                    <canvas id="teamChart"></canvas>
 
                 </div>
 

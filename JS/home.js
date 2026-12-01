@@ -1,32 +1,42 @@
-console.log("main.js loaded");
+function getTokenRole(token) {
+
+    if (!token) {
+        return null;
+    }
+
+    try {
+        const payload = token.split(".")[1];
+
+        if (!payload) {
+            return null;
+        }
+
+        const base64Payload = payload
+            .replace(/-/g, "+")
+            .replace(/_/g, "/")
+            .padEnd(Math.ceil(payload.length / 4) * 4, "=");
+
+        return JSON.parse(atob(base64Payload)).role;
+    } catch (error) {
+        console.error("Unable to read role from authentication token.", error);
+        return null;
+    }
+}
 
 $(document).ready(function () {
 
     const token = localStorage.getItem("token");
     const loginButton = $("#loginButton");
 
-    console.log("Token:", token);
-    console.log("Button:", loginButton.length);
-
-    if (token) {
-
-        loginButton.attr("href", "../Pages/dashboard.html");
-console.log('y');
+    if (getTokenRole(token) === "admin") {
+        loginButton.attr("href", "Pages/dashboard.html");
 
         loginButton.html(`
             <i class="bi bi-speedometer2 me-2"></i>
             لوحة التحكم
         `);
-
     } else {
-
-        loginButton.attr("href", "../Pages/login.html");
-console.log('n');
-
-        loginButton.html(`
-            تسجيل الدخول
-        `);
-
+        loginButton.remove();
     }
 
 });

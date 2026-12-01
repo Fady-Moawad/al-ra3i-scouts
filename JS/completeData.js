@@ -53,12 +53,12 @@ function showProfileForm(userId, token) {
 
         $.ajax({
 
-            url: `http://localhost:4004/api/user/completedata/${userId}`,
+            url: `https://backend-scouts.vercel.app/app/completedata/${userId}`,
 
             method: "patch",
 
             headers: {
-                Authorization: `${token}`
+                authorization: `${token}`
             },
 
             contentType: "application/json",

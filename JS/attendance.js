@@ -1,221 +1,162 @@
+/* =========================
+        CONFIG
+========================= */
+const API_BASE = "https://backend-scouts.vercel.app/app";
 
 let currentUser = null;
 
+function getToken() {
+    return localStorage.getItem("token");
+}
 
+/* =========================
+        INIT
+========================= */
 $(document).ready(function () {
 
-
-    // =========================
-    // CHECK LOGIN TOKEN
-    // =========================
-
-    const token = localStorage.getItem("token");
-
-
-    if (!token) {
-
+    if (!getToken()) {
         window.location.href = "login.html";
-
         return;
-
     }
-    const params = new URLSearchParams(window.location.search);
 
-    const userId = params.get("id");
+    const userId = new URLSearchParams(window.location.search).get("id");
+
     if (!userId) {
-        alert("User ID not found");
+        alert("لم يتم العثور على المستخدم");
         return;
     }
+
+    setTodayDate();
     getUserById(userId);
+    // loadTotalMembers();
 
+    // الأحداث بتتربط مرة واحدة بس
+    $("#attendanceBtn").on("click", recordAttendance);
 
+    $("#editBtn").on("click", function () {
+        window.location.href = `../Pages/completeData.html?id=${userId}`;
+    });
 });
 
+/* =========================
+        TODAY DATE
+========================= */
+function setTodayDate() {
+    const now = new Date();
+    const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+        .toISOString()
+        .split("T")[0];
 
+    $("#attendanceDate").val(today);
+}
 
 /* =========================
         GET USER
 ========================= */
-
 function getUserById(id) {
-
     $.ajax({
-        url: `http://localhost:4004/api/user/${id}`,
+        url: `${API_BASE}/user/${id}`,
         method: "GET",
+        headers: { authorization: getToken() },
+
         success: function (response) {
             currentUser = response.data;
+
             if (currentUser.profileCompleted === true) {
-
                 showUserProfile(currentUser);
-
             } else {
-
                 window.location.href = `../Pages/completeData.html?id=${id}`;
-
             }
-
         },
 
-
         error: function (xhr) {
-
-            console.error("Failed to get user");
-
-            console.error(xhr);
-
+            console.error("Failed to get user", xhr);
             alert("فشل في جلب بيانات المستخدم");
-
         }
-
     });
-
 }
-
-
 
 /* =========================
-        USER PROFILE
+        SHOW USER
 ========================= */
-
 function showUserProfile(user) {
-
-
-   $("#userAvatar")
-        .attr("src", user.avatar || "../assets/images/user.jpg")
-        .attr("alt", user.name);
-
-    $("#userName").text(user.name);
-
-    $("#userPhase").html(`
-        <i class="bi bi-mortarboard"></i>
-        ${user.phase}
-    `);
-
-    $("#attendanceBtn").on("click", function () {
-
-        recordAttendance(user);
-
-    });
-
+    $("#userName").val(user.name);
+    $("#userPhase").val(user.phase);
 }
 
+/* =========================
+        TOTAL MEMBERS
+========================= */
+// function loadTotalMembers() {
+//     $.ajax({
+//         url: `${API_BASE}/user/count`,   // عدّل الـ endpoint حسب الباك اند
+//         method: "GET",
+//         headers: { authorization: getToken() },
 
-function recordAttendance(user) {
+//         success: function (response) {
+//             // عدّل اسم الحقل حسب اللي الباك اند بيرجعه
+//             $("#totalMembers").text(response.data ?? response.count ?? 0);
+//         },
+
+//         error: function (xhr) {
+//             console.error("Failed to load total members", xhr);
+//         }
+//     });
+// }
+
+/* =========================
+        ATTENDANCE
+========================= */
+function recordAttendance() {
     const button = $("#attendanceBtn");
 
-    if (button.prop("disabled")) return
+    if (button.prop("disabled") || !currentUser) return;
 
-    button.prop("disabled", true);
+    const date = $("#attendanceDate").val();
 
-    button.html(`
+    if (!date) {
+        alert("اختار تاريخ الحضور");
+        return;
+    }
 
-        <span
-            class="spinner-border spinner-border-sm me-2"
-            aria-hidden="true"
-        ></span>
+    const payload = {
+        date: date,
+        guide: $("#guide").prop("checked"),
+        uniform: $("#uniform").prop("checked"),
+        scarf: $("#scarf").prop("checked")
+    };
 
+    button.prop("disabled", true).html(`
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
         جاري تسجيل الحضور...
-
     `);
+
     $.ajax({
+        url: `${API_BASE}/attendance/${currentUser._id}`,
+        method: "POST",                         // عدّلها لو الباك اند مستني GET
+        contentType: "application/json",
+        data: JSON.stringify(payload),
+        headers: { authorization: getToken() },
 
-        url: `http://localhost:4004/api/user/attendance/${user._id}`,
-
-        method: "GET",
-        headers: {
-            authorization: `${localStorage.getItem("token")}`
-        },
-
-        success: function (response) {
-
-            console.log("Attendance response:");
-
-            console.log(response);
+        success: function () {
             button
-                .removeClass("attendance-btn-main")
-                .addClass("btn-success");
-            button.html(`
+                .removeClass("btn-primary")
+                .addClass("btn-success")
+                .html(`<i class="bi bi-check-circle-fill me-2"></i> تم تسجيل الحضور`);
 
-                <i class="bi bi-check-circle-fill me-2"></i>
-
-                تم تسجيل الحضور
-
-            `);
-
-            button.prop("disabled", true);
-            alert(' تم تسجيل الحضور')
-           window.location.href = `../index.html`;
-
+            alert("تم تسجيل الحضور");
+            window.location.href = "../index.html";
         },
 
         error: function (xhr) {
-            let message = "حدث خطأ أثناء تسجيل الحضور";
-            if (
-                xhr.responseJSON &&
-                xhr.responseJSON.message
-            ) {
-
-                message = xhr.responseJSON.message;
-            }
-
+            const message = xhr.responseJSON?.message || "حدث خطأ أثناء تسجيل الحضور";
             alert(message);
-window.location.href = `../index.html`;
-            button.prop("disabled", false);
+
             button
+                .prop("disabled", false)
                 .removeClass("btn-success")
-                .addClass("attendance-btn-main");
-            button.html(`
-
-                <i class="bi bi-check-circle me-2"></i>
-
-                تسجيل الحضور
-
-            `);
-
+                .addClass("btn-primary")
+                .html(`<i class="bi bi-check-circle me-2"></i> تسجيل الحضور`);
         }
-
     });
-
 }
-
-
-
-/* =========================
-        PROFILE FORM
-========================= */
-
-function showProfileForm(user) {
-
-    $("#profileForm").on("submit", function (e) {
-
-        e.preventDefault();
-
-
-
-        const name = $("#name").val().trim();
-
-        const stage = $("#stage").val();
-
-
-
-        // =========================
-        // VALIDATION
-        // =========================
-
-        if (!name || !stage) {
-
-            return;
-
-        }
-        currentUser.name = name;
-
-        currentUser.stage = stage;
-
-        currentUser.profileCompleted = true;
-
-        showUserProfile(currentUser);
-
-    });
-
-}
-

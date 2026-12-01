@@ -21,19 +21,6 @@ $(document).ready(function () {
 
     loadDashboard();
 
-
-    // =========================
-    // TEAM SELECT
-    // =========================
-
-    $("#teamSelect").on("change", function () {
-
-        const teamId = $(this).val();
-
-        loadDashboard(teamId);
-
-    });
-
 });
 
 
@@ -42,7 +29,7 @@ $(document).ready(function () {
         LOAD DASHBOARD
 ========================= */
 
-function loadDashboard(teamId = "all") {
+function loadDashboard() {
 
     const token = localStorage.getItem("token");
 
@@ -51,14 +38,7 @@ function loadDashboard(teamId = "all") {
     // BUILD URL
     // =========================
 
-let url = "http://test-api.bonto.run/api/user/dashboard";
-
-    if (teamId !== "all") {
-
-        url += `?teamId=${teamId}`;
-
-    }
-
+    const url = "https://backend-scouts.vercel.app/app/dashboard";
 
     // =========================
     // API REQUEST
@@ -68,7 +48,7 @@ let url = "http://test-api.bonto.run/api/user/dashboard";
 
         url: url,
 
-        method: "GET",
+        method: "POST",
 
         headers: {
 
@@ -94,29 +74,24 @@ let url = "http://test-api.bonto.run/api/user/dashboard";
                 .text(data.totalUsers);
 
 
-            $("#totalTeam")
-                .text(data.totalGroup);
+            $("#jawala").text(data.jawala);
 
+            $("#motakadem").text(data.motakadem);
 
-            $("#todayAttendance")
-                .text(data.todayAttendance);
+            $("#mobtade2").text(data.mobtade2);
 
-
-            $("#todayAbsent")
-                .text(data.Absence);
-
-
-            $("#attendancePercentage")
-                .text(`${data.attendancePercentage}%`);
+            $("#ashbal").text(data.ashbal);
 
 
             // =========================
             // UPDATE CHART
             // =========================
 
-            updateAttendanceChart(
-                data.todayAttendance,
-                data.Absence
+            updateTeamChart(
+                data.jawala,
+                data.motakadem,
+                data.mobtade2,
+                data.ashbal
             );
 
         },
@@ -153,22 +128,22 @@ let url = "http://test-api.bonto.run/api/user/dashboard";
         CHART
 ========================= */
 
-let attendanceChart = null;
+let teamChart = null;
 
 
 
-function updateAttendanceChart(attendance, absence) {
+function updateTeamChart(jawala, motakadem, mobtade2, ashbal) {
 
-    const ctx = document.getElementById("attendanceChart");
+    const ctx = document.getElementById("teamChart");
 
 
     // =========================
     // DESTROY OLD CHART
     // =========================
 
-    if (attendanceChart) {
+    if (teamChart) {
 
-        attendanceChart.destroy();
+        teamChart.destroy();
 
     }
 
@@ -177,25 +152,24 @@ function updateAttendanceChart(attendance, absence) {
     // CREATE CHART
     // =========================
 
-    attendanceChart = new Chart(ctx, {
+    teamChart = new Chart(ctx, {
 
         type: "doughnut",
 
         data: {
 
             labels: [
-                "الحضور",
-                "الغياب"
+                "جوالة",
+                "متقدم ورائدات",
+                "مبتدئ ومرشدات",
+                "أشبال وزهرات"
             ],
 
             datasets: [
 
                 {
 
-                    data: [
-                        attendance,
-                        absence
-                    ],
+                    data: [jawala, motakadem, mobtade2, ashbal],
 
                     borderWidth: 0
 

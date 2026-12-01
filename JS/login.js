@@ -93,7 +93,7 @@ function login(email, password) {
     `);
 
     $.ajax({
-        url: "http://localhost:4004/api/user/login",
+        url: "https://backend-scouts.vercel.app/app/login",
         method: "POST",
         contentType: "application/json",
         data: JSON.stringify({
