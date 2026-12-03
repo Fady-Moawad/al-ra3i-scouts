@@ -35,7 +35,7 @@ $(document).ready(function () {
 
     logoutButton.on("click", function () {
         localStorage.removeItem("token");
-        window.location.href = "index.html";
+        window.location.href = "/";
     });
 
     if (getTokenRole(token) === "admin") {
