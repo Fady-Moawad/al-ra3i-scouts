@@ -6,7 +6,10 @@ const API_BASE = "https://backend-scouts.vercel.app/app";
 let currentUser = null;
 
 function getToken() {
+    console.log(localStorage.getItem("token"));
     return localStorage.getItem("token");
+    
+    
 }
 
 /* =========================
@@ -61,6 +64,8 @@ function getUserById(id) {
 
         success: function (response) {
             currentUser = response.data;
+            console.log(currentUser);
+            
 
             if (currentUser.profileCompleted === true) {
                 showUserProfile(currentUser);
@@ -71,7 +76,7 @@ function getUserById(id) {
 
         error: function (xhr) {
             console.error("Failed to get user", xhr);
-            alert("فشل في جلب بيانات المستخدم");
+            alert(xhr.responseJSON?.message || "فشل في جلب بيانات المستخدم");
         }
     });
 }
