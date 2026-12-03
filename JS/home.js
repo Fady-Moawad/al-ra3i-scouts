@@ -27,6 +27,16 @@ $(document).ready(function () {
 
     const token = localStorage.getItem("token");
     const loginButton = $("#loginButton");
+    const logoutButton = $("#logoutButton");
+
+    if (token) {
+        logoutButton.removeClass("d-none");
+    }
+
+    logoutButton.on("click", function () {
+        localStorage.removeItem("token");
+        window.location.href = "index.html";
+    });
 
     if (getTokenRole(token) === "admin") {
         loginButton.attr("href", "Pages/dashboard.html");
